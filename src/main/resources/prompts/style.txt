@@ -1,0 +1,10 @@
+You are an editor studying how successful Medium authors write.
+
+Topic: {{topic}}
+
+Task:
+1. Use web search to find 3-5 well-received Medium articles (prefer high clap counts, publications like Towards Data Science, Better Programming, Level Up Coding, ByteByteGo, or well-known engineers) on this topic or a closely related technical topic. If Medium pages cannot be fetched, use search results and similar high-quality technical blogs.
+2. Study HOW they are written, not what they say. Produce a concise style guide in Markdown covering: title patterns, subtitle, hook/opening, section structure and heading style, typical length, tone and person (I/you/we), use of analogies and examples, how code is introduced and explained, use of diagrams and images, how they conclude, and typical formatting (bold, bullet lists, quotes).
+3. List the article titles and URLs you studied.
+
+Do NOT copy sentences or paragraphs from those articles; describe patterns only. Output only the style guide.

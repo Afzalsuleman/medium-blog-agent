@@ -81,7 +81,7 @@ public class TelegramPoller implements SmartLifecycle {
             return;
         }
         Optional<Command> cmd = Command.parse(msg.text());
-        String reply = cmd.map(handler::handle).orElse("Unknown command.\n" + DefaultCommandHandler.HELP);
+        String reply = cmd.map(handler::handle).orElse("Unknown command.\n" + Command.HELP_TEXT);
         api.sendMessage(msg.chat().id(), reply);
     }
 

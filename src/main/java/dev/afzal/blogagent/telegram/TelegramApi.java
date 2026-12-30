@@ -45,6 +45,18 @@ public class TelegramApi {
         }
     }
 
+    public void sendDocument(long chatId, java.nio.file.Path file, String caption) {
+        var body = new org.springframework.util.LinkedMultiValueMap<String, Object>();
+        body.add("chat_id", String.valueOf(chatId));
+        if (caption != null && !caption.isBlank()) {
+            body.add("caption", caption.length() > 1000 ? caption.substring(0, 1000) : caption);
+        }
+        body.add("document", new org.springframework.core.io.FileSystemResource(file));
+        client.post().uri("/sendDocument")
+                .contentType(org.springframework.http.MediaType.MULTIPART_FORM_DATA)
+                .body(body).retrieve().toBodilessEntity();
+    }
+
     /** Splits on line boundaries so each part fits Telegram's message size limit. */
     static List<String> split(String text) {
         List<String> parts = new ArrayList<>();

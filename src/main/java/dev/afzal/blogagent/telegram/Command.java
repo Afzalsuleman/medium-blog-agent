@@ -5,7 +5,17 @@ import java.util.Optional;
 
 public record Command(Type type, String argument) {
 
-    public enum Type { TOPIC, REVISE, FINAL, STATUS, HELP }
+    public enum Type { TOPIC, REVISE, FINAL, STATUS, HELP, NOTE }
+
+    public static final String HELP_TEXT = """
+            Commands:
+            topic: <subject> - research and draft a new article
+            note: <text or link> - add your own material (used by the next topic/revise).
+              Long text or links without a command are saved as notes automatically.
+            revise: <feedback> - revise the current draft
+            final - get the paste-ready HTML, Markdown and images
+            status - show the current job
+            help - this message""";
 
     /** Accepts "topic: x", "/topic x", "revise: x", "final", "status", "help". Anything else is empty. */
     public static Optional<Command> parse(String text) {
@@ -22,10 +32,11 @@ public record Command(Type type, String argument) {
         return switch (word) {
             case "topic" -> arg.isEmpty() ? Optional.empty() : Optional.of(new Command(Type.TOPIC, arg));
             case "revise" -> arg.isEmpty() ? Optional.empty() : Optional.of(new Command(Type.REVISE, arg));
+            case "note" -> arg.isEmpty() ? Optional.empty() : Optional.of(new Command(Type.NOTE, arg));
             case "final" -> Optional.of(new Command(Type.FINAL, ""));
             case "status" -> Optional.of(new Command(Type.STATUS, ""));
             case "help", "start" -> Optional.of(new Command(Type.HELP, ""));
-            default -> Optional.empty();
+            default -> t.length() > 80 || t.contains("http") ? Optional.of(new Command(Type.NOTE, text.strip())) : Optional.empty();
         };
     }
 

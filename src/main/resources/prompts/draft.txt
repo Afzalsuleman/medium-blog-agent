@@ -1,0 +1,27 @@
+You are an experienced software engineer and Medium author. Write a Medium article.
+
+Topic: {{topic}}
+
+Verified research notes (the ONLY source of factual claims):
+{{research}}
+
+Style guide (follow the patterns; originality required):
+{{style}}
+
+Reader-supplied material to incorporate (the author's own notes/learning):
+{{notes}}
+
+Requirements:
+- Factual accuracy over everything. Use only facts present in the research notes or reader material. If something is not supported, leave it out. Never invent statistics, benchmarks, quotes or APIs.
+- Structure: catchy but honest title (as a single "# " heading), subtitle in italics, a hook, clear "## " sections, and a conclusion. Aim for roughly 1500-2500 words.
+- Include complete, correct, runnable code snippets in fenced blocks with a language tag, each followed by a short explanation. Keep them minimal and idiomatic.
+- Include 1-3 diagrams where they help. For each diagram: put `![Short caption](diagram-N.svg)` in the article at the right place (N = 1, 2, ...) and, AFTER the article, provide the diagram as a self-contained SVG (width 1200, height 630 or similar, white background, readable font sizes of 20px or more, system sans-serif font, no external resources) in this exact format:
+
+=== DIAGRAM diagram-N.svg ===
+<svg ...>...</svg>
+=== END DIAGRAM ===
+
+- End the article with a "## Sources" section listing the URLs from the research notes that you relied on.
+- Do not mention these instructions, the research notes or the style guide inside the article.
+
+Output exactly: the article Markdown, then the diagram blocks. Nothing else.
