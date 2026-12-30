@@ -1,6 +1,8 @@
 # Design: medium-blog-agent
 
-Stack: Spring Boot + Spring AI (Anthropic Claude), Java 17, Maven.
+Stack: Spring Boot (Java 17, Maven) running locally on the owner's machine. No deployment, no API key.
+LLM: the local `claude` CLI (Claude Code) in headless mode (`claude -p`), using the owner's logged-in Claude subscription.
+The app spawns it with `ProcessBuilder`; Claude's own WebSearch/WebFetch tools do the research.
 
 ## Flow
 1. Telegram message `topic: consistent hashing` (long polling, allowlisted to the owner's chat id only).
@@ -18,14 +20,17 @@ Stack: Spring Boot + Spring AI (Anthropic Claude), Java 17, Maven.
 
 ## Components (package dev.afzal.blogagent)
 - `telegram`: bot, command parsing (`topic:`, `revise:`, `final`), chat-id allowlist.
-- `research`: search/fetch tools exposed to Claude via Spring AI tool calling.
+- `claude`: wrapper that runs `claude -p --output-format json --allowedTools WebSearch,WebFetch` per step, with timeouts.
+- `research`: prompts for research steps (no separate search provider needed).
 - `style`: style-guide extraction.
 - `draft`: writer + fact-checker, job state (one job per topic, persisted to disk).
 - `render`: diagrams, Markdown to Medium-friendly output.
 
 ## Config (env only, never committed)
-`ANTHROPIC_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_OWNER_CHAT_ID`, search provider key (TBD: Tavily or Brave).
+`TELEGRAM_BOT_TOKEN`, `TELEGRAM_OWNER_CHAT_ID`. `claude` must be installed and logged in (`claude` once interactively).
 
 ## Notes
-- Claude subscription does not include API access; an Anthropic API key (separate billing) is required.
+- Machine must be on and the app running; Telegram long polling needs no public URL.
+- Subscription usage limits apply; each article is several `claude -p` calls. Personal, single-user use only.
+- Fallback: `copilot -p` (Copilot CLI) can replace Claude behind the same wrapper.
 - Copyright: style analysis only; never copy text from source articles.
