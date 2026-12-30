@@ -2,8 +2,10 @@ package dev.afzal.blogagent;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 @SpringBootApplication
+@ConfigurationPropertiesScan
 public class MediumBlogAgentApplication {
 
 	public static void main(String[] args) {
