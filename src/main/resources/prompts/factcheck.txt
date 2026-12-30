@@ -12,7 +12,11 @@ Task:
 1. Check EVERY factual claim, number, name, version and API usage in the draft against the research notes, and use web search/fetch to confirm anything doubtful.
 2. Check every code snippet mentally for correctness (syntax, imports, logic, output claims). Fix bugs.
 3. Fix or remove any claim you cannot verify. Fix unclear or incorrect explanations. Keep the author's voice, structure and diagram numbering; keep the diagram blocks (correct the SVG text if it is wrong).
-4. Make sure the SVG diagrams are valid XML.
+4. The Java and Python versions of each snippet must behave identically; check both. Keep to the house rules below.
+5. Make sure the SVG diagrams are valid XML.
+
+House rules the article must keep:
+{{house}}
 
 Output the COMPLETE corrected article in the same format as the draft (article Markdown, then diagram blocks), followed by a block:
 

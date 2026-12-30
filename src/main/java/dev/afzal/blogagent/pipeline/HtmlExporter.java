@@ -6,6 +6,8 @@ import java.nio.file.Path;
 import java.util.Base64;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.List;
+import org.commonmark.ext.gfm.tables.TablesExtension;
 import org.commonmark.node.Node;
 import org.commonmark.parser.Parser;
 import org.commonmark.renderer.html.HtmlRenderer;
@@ -34,7 +36,7 @@ public final class HtmlExporter {
             figure{margin:40px -80px;text-align:center;}
             figure img{max-width:100%;}
             figcaption{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:20px;color:#6b6b6b;margin-top:10px;}
-            table{border-collapse:collapse;font-size:16px;line-height:24px;margin:32px 0;display:block;overflow-x:auto;}
+            table{border-collapse:collapse;font-size:16px;line-height:24px;margin:32px 0;width:100%;}
             th,td{border:1px solid #e0e0e0;padding:8px 12px;text-align:left;vertical-align:top;}
             th{background:#fafafa;font-family:'Helvetica Neue',Arial,sans-serif;}
             @media(max-width:900px){figure{margin:32px 0;}}
@@ -44,8 +46,9 @@ public final class HtmlExporter {
     }
 
     public static String toHtml(String markdown, Path dir) {
-        Node doc = Parser.builder().extensions(java.util.List.of()).build().parse(markdown);
-        String body = HtmlRenderer.builder().build().render(doc);
+        var extensions = List.of(TablesExtension.create());
+        Node doc = Parser.builder().extensions(extensions).build().parse(markdown);
+        String body = HtmlRenderer.builder().extensions(extensions).build().render(doc);
         body = IMG.matcher(body).replaceAll(m -> {
             String alt = m.group(2);
             return Matcher.quoteReplacement("<figure><img src=\"" + dataUri(dir, m.group(1)) + "\" alt=\"" + alt

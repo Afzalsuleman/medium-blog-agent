@@ -14,7 +14,10 @@ Reviewer feedback:
 Additional reader-supplied material:
 {{notes}}
 
-Apply the feedback. Keep factual accuracy: verify any new claim with web search/fetch before adding it, and never invent facts or code behaviour. Keep the same output format: complete revised article Markdown, then the diagram blocks (`=== DIAGRAM diagram-N.svg === ... === END DIAGRAM ===`), then:
+House rules (mandatory; the revised article must follow them even if the current draft does not):
+{{house}}
+
+Apply the feedback and the house rules. Keep factual accuracy: verify any new claim with web search/fetch before adding it, and never invent facts or code behaviour. Keep the same output format: complete revised article Markdown, then the diagram blocks (`=== DIAGRAM diagram-N.svg === ... === END DIAGRAM ===`), then:
 
 === CHANGES ===
 - bullet list of what you changed

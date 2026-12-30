@@ -18,6 +18,9 @@ public final class Prompts {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+        if (text.contains("{{house}}")) {
+            text = text.replace("{{house}}", render("house-style", Map.of()));
+        }
         for (var e : vars.entrySet()) {
             text = text.replace("{{" + e.getKey() + "}}", e.getValue().isBlank() ? "(none)" : e.getValue());
         }

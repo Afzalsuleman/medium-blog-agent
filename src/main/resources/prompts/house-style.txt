@@ -1,0 +1,14 @@
+- Write a story-first article that works for any topic, in this order:
+  1. Title ("# ") and an italic one-line subtitle.
+  2. The story: a short, realistic scenario where the problem hurts (why we need this at all).
+  3. Why it matters: what goes wrong without it.
+  4. What it is: the core idea in plain words, with an analogy and one diagram.
+  5. How it works: step by step, with a diagram where it helps.
+  6. How we build it: working code in BOTH Java and Python.
+  7. Trade-offs, pitfalls and where it is used in real systems (brief, concrete).
+  8. Wrapping up: three short bullets and one closing question for the reader.
+  9. "## Further reading": only the 3-5 most useful links, one short line each. No long source lists.
+- Code: every code example is given twice, same logic, Java first then Python, each preceded by a bold label line (**Java** / **Python**) and each in a fenced block with a language tag. Java must be Java 17+ and runnable as a single file (`java Main.java`); Python 3.9+. Show the expected output after each pair. Keep snippets short and idiomatic.
+- Links: use inline links sparingly (at most about five in the whole article), only where the reader will really want the source.
+- Layout: short paragraphs, plain section headings, no walls of text. Avoid tables unless truly essential; if you use one, at most 3 columns with very short cells. Prefer bullet lists for comparisons.
+- Length: roughly 1800-2800 words including the code.

@@ -40,4 +40,18 @@ class ArticleParserTest {
         assertThat(html).contains("<figure><img src=\"data:image/svg+xml;base64,").contains("<figcaption>Ring</figcaption>")
                 .contains("<pre><code class=\"language-java\">").doesNotContain("diagram-1.svg");
     }
+
+    @Test
+    void htmlRendersTables(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) {
+        String html = HtmlExporter.toHtml("| A | B |\n|---|---|\n| 1 | 2 |", dir);
+        assertThat(html).contains("<table>").contains("<th>A</th>");
+    }
+
+    @Test
+    void promptsHaveHouseRulesAndNoUnfilledPlaceholders() {
+        var vars = java.util.Map.of("topic", "t", "research", "r", "style", "s", "notes", "n", "draft", "d", "feedback", "f");
+        for (String name : new String[] {"draft", "revise", "factcheck"}) {
+            assertThat(Prompts.render(name, vars)).contains("BOTH Java and Python").doesNotContain("{{");
+        }
+    }
 }
