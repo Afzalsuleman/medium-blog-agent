@@ -34,8 +34,10 @@ class ArticleParserTest {
     }
 
     @Test
-    void htmlReplacesDiagramImagesWithUploadPlaceholders() {
-        String html = HtmlExporter.toHtml("# T\n\n![Ring](diagram-1.svg)\n\n```java\nint x;\n```");
-        assertThat(html).contains("UPLOAD IMAGE: diagram-1.png - Ring").contains("<pre><code class=\"language-java\">");
+    void htmlEmbedsDiagramsAsDataUris(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
+        java.nio.file.Files.writeString(dir.resolve("diagram-1.svg"), "<svg xmlns=\"http://www.w3.org/2000/svg\"/>");
+        String html = HtmlExporter.toHtml("# T\n\n![Ring](diagram-1.svg)\n\n```java\nint x;\n```", dir);
+        assertThat(html).contains("<figure><img src=\"data:image/svg+xml;base64,").contains("<figcaption>Ring</figcaption>")
+                .contains("<pre><code class=\"language-java\">").doesNotContain("diagram-1.svg");
     }
 }

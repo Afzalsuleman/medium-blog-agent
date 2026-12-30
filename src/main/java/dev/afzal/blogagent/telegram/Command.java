@@ -5,7 +5,7 @@ import java.util.Optional;
 
 public record Command(Type type, String argument) {
 
-    public enum Type { TOPIC, REVISE, FINAL, STATUS, HELP, NOTE }
+    public enum Type { TOPIC, REVISE, FINAL, STATUS, HELP, NOTE, PREVIEW }
 
     public static final String HELP_TEXT = """
             Commands:
@@ -13,7 +13,8 @@ public record Command(Type type, String argument) {
             note: <text or link> - add your own material (used by the next topic/revise).
               Long text or links without a command are saved as notes automatically.
             revise: <feedback> - revise the current draft
-            final - get the paste-ready HTML, Markdown and images
+            preview - resend the HTML preview of the current draft
+            final - get the paste-ready HTML, Markdown and fallback images
             status - show the current job
             help - this message""";
 
@@ -33,6 +34,7 @@ public record Command(Type type, String argument) {
             case "topic" -> arg.isEmpty() ? Optional.empty() : Optional.of(new Command(Type.TOPIC, arg));
             case "revise" -> arg.isEmpty() ? Optional.empty() : Optional.of(new Command(Type.REVISE, arg));
             case "note" -> arg.isEmpty() ? Optional.empty() : Optional.of(new Command(Type.NOTE, arg));
+            case "preview" -> Optional.of(new Command(Type.PREVIEW, ""));
             case "final" -> Optional.of(new Command(Type.FINAL, ""));
             case "status" -> Optional.of(new Command(Type.STATUS, ""));
             case "help", "start" -> Optional.of(new Command(Type.HELP, ""));

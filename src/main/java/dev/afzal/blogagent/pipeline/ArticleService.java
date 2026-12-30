@@ -101,6 +101,13 @@ public class ArticleService implements CommandHandler {
                 executor.submit(() -> guarded(() -> revise(c.argument())));
                 yield "Revising the draft...";
             }
+            case PREVIEW -> {
+                if (dir == null || !Files.exists(dir.resolve("article.md"))) {
+                    yield "No draft yet. Send: topic: <subject>";
+                }
+                executor.submit(() -> guarded(this::sendPreview));
+                yield "Rendering the preview...";
+            }
             case FINAL -> {
                 if (dir == null || !Files.exists(dir.resolve("article.md"))) {
                     yield "No draft yet. Send: topic: <subject>";
@@ -197,31 +204,37 @@ public class ArticleService implements CommandHandler {
         String title = a.markdown().lines().filter(l -> l.startsWith("# ")).findFirst().orElse("# (untitled)").substring(2);
         int words = a.markdown().split("\\s+").length;
         notifier.text("Draft ready: " + title + "\n~" + words + " words, " + images.size() + " diagram(s).\n"
-                + "Files below. Review it, then send:\nrevise: <feedback>  or  final");
-        notifier.file(dir.resolve("article.md"), "Draft (Markdown)");
-        for (Path img : images) {
-            notifier.file(img, "Diagram");
-        }
+                + "Open the HTML preview in a browser to see it as readers will (diagrams included). "
+                + "Then send:\nrevise: <feedback>  or  final");
+        sendPreview();
+        notifier.file(dir.resolve("article.md"), "Markdown source");
         if (!a.changes().isBlank()) {
             notifier.text("Fact-check notes:\n" + a.changes());
         }
     }
 
-    private void export() throws IOException {
-        String md = read(dir.resolve("article.md"));
+    private Path writePreview() throws IOException {
         Path html = dir.resolve("article.html");
-        Files.writeString(html, HtmlExporter.toHtml(md));
+        Files.writeString(html, HtmlExporter.toHtml(read(dir.resolve("article.md")), dir));
+        return html;
+    }
+
+    private void sendPreview() throws IOException {
+        notifier.file(writePreview(), "HTML preview (open in a browser)");
+    }
+
+    private void export() throws IOException {
         notifier.text("""
                 Final files below. To publish on Medium:
                 1. Open article.html in your browser, select all (Cmd+A), copy (Cmd+C).
-                2. Medium > Write a story > paste into the editor.
-                3. Where you see [UPLOAD IMAGE: ...], upload the matching PNG from this chat.
-                4. Check code blocks, add tags, and publish.""");
-        notifier.file(html, "Paste-ready HTML");
+                2. Medium > Write a story > paste into the editor. Diagrams usually paste as images;
+                   if one does not, upload the matching PNG below at that spot.
+                3. Check code blocks, add tags, and publish.""");
+        notifier.file(writePreview(), "Paste-ready HTML (diagrams embedded)");
         notifier.file(dir.resolve("article.md"), "Markdown");
         try (Stream<Path> s = Files.list(dir)) {
             for (Path img : s.filter(p -> p.getFileName().toString().matches("diagram-\\d+\\.png")).sorted().toList()) {
-                notifier.file(img, "Image");
+                notifier.file(img, "Image (fallback upload)");
             }
         }
     }
