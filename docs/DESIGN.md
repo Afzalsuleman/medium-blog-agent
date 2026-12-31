@@ -13,8 +13,8 @@ The app spawns it with `ProcessBuilder`; Claude's own WebSearch/WebFetch tools d
 4. **Draft**: Claude writes Markdown using only facts from the research notes; every claim traceable to a source.
 5. **Fact-check pass**: a second Claude call verifies each claim against the notes and flags or removes unsupported ones.
    Code snippets are compiled/run where feasible.
-6. **Images**: diagrams as Mermaid/SVG rendered to PNG (no stock or copyrighted images).
-7. **Send to Telegram**: Markdown file + images + sources list. Owner replies with feedback (`revise: ...`) to iterate.
+6. **Images**: Claude writes SVG diagrams, rendered to PNG with headless Chrome and embedded in the HTML preview (no stock or copyrighted images).
+7. **Send to Telegram**: Medium-style `article.html` preview (images embedded) + Markdown + fact-check notes. Owner replies with feedback (`revise: ...`) to iterate (house rules in `prompts/house-style.txt`).
 8. **Publish**: Medium no longer issues new API tokens, so "publish" = bot sends the final copy-paste-ready
    Markdown/HTML plus images. Owner pastes into Medium and publishes by hand.
 
@@ -24,7 +24,7 @@ The app spawns it with `ProcessBuilder`; Claude's own WebSearch/WebFetch tools d
 - `research`: prompts for research steps (no separate search provider needed).
 - `style`: style-guide extraction.
 - `draft`: writer + fact-checker, job state (one job per topic, persisted to disk).
-- `render`: diagrams, Markdown to Medium-friendly output.
+- `pipeline`: ArticleService, parser, diagram renderer, HTML exporter.
 
 ## Config (env only, never committed)
 `TELEGRAM_BOT_TOKEN`, `TELEGRAM_OWNER_CHAT_ID`. `claude` must be installed and logged in (`claude` once interactively).
